@@ -20,8 +20,8 @@ function atualizarTextoBotaoTema() {
     const botao = document.querySelector("#btnTema");
     if (botao) {
         botao.textContent = document.body.classList.contains("tema-escuro")
-            ? "Usar tema claro"
-            : "Usar tema escuro";
+            ? "Modo claro"
+            : "Modo escuro";
     }
 }
 
@@ -47,9 +47,9 @@ function darBoasVindas() {
     const data = ultimaVisita ? new Date(Number(ultimaVisita)) : null;
 
     if (data && Number.isFinite(data.getTime())) {
-        mensagem.textContent = `Bem-vindo(a) de volta! Última visita: ${data.toLocaleDateString("pt-BR")}.`;
+        mensagem.textContent = `Bem-vindo(a) de volta!\nSua última visita: ${data.toLocaleDateString("pt-BR")}.`;
     } else {
-        mensagem.textContent = "Bem-vindo(a)! Esta é sua primeira visita.";
+        mensagem.textContent = "Bem-vindo(a)!\nEsta é sua primeira visita.";
     }
 
     gravarCookie("ultimaVisita", Date.now(), 30);
