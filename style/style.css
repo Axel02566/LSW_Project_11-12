@@ -41,3 +41,47 @@ body.tema-escuro{
     background-color: var(--nogueira);
     color: var(--aveia);
 }
+
+.lista-cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.card{
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background-color: var(--papel);
+    color: var(--nogueira);
+}
+
+.card h3{
+    margin: 0 0 8px;
+    font-family: var(--fonte-titulo);
+}
+
+.card p{
+    margin: 0 0 16px;
+    color: var(--couro);
+}
+
+.card-acoes{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card--marcado{
+    border-color: var(--musgo);
+    background-color: var(--aveia-escura);
+}
+
+.feedback.erro{
+    color: #a32626;
+}
+
+.feedback.sucesso{
+    color: var(--musgo-escuro);
+}
