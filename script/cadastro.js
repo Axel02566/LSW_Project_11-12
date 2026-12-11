@@ -2,7 +2,7 @@ function configurarCadastro(formulario) {
     formulario.addEventListener("submit", (event) => {
         event.preventDefault();
 
-        const nome = document.querySelector("#product-name").value.trim();
+        const nome = document.querySelector("#pet-nome").value.trim();
         const especie = document.querySelector("#especie-pet").value.trim();
         const raca = document.querySelector("#raca-pet").value.trim();
         const idade = document.querySelector("#idade-pet").value.trim();

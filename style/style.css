@@ -55,8 +55,9 @@ body.tema-escuro{
     background-color: var(--nogueira);
     color: var(--aveia);
 }
-/*pra poder fazer com que os botoes mudem de cor tmb preciso usar um :is*/
-:is(.tema-escuro) input, select, button{
+body.tema-escuro input,
+body.tema-escuro select,
+body.tema-escuro button{
     background-color: var(--aveia);
     color: var(--nogueira);
 }
@@ -138,8 +139,7 @@ button:hover{
 }
 .form-fields{
     display: grid;
-    grid-template-columns: .5fr repeat(1, 1px);
-/* rule-color: repeat(2, green), repeat(2, yellow); */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 footer{
     text-align: center;
