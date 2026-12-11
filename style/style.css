@@ -1,3 +1,7 @@
+/*
+mt coisa a gente reutilizou do nosso projeto de Inclusão
+link: https://github.com/Dom-Henrique/fast-lanches-mansys
+*/
 :root{
     --aveia: #f0e6d3;
     --aveia-escura: #e3d2b4;
@@ -19,6 +23,15 @@
 body{
     background-color: var(--aveia);
     color: var(--nogueira);
+    font-family: var(--fonte-texto);
+    display: flex;
+    /* width: fit-content; */
+    justify-content: center;
+    transition: .2s;
+    height: 100vh;
+}
+h1{
+    font-family: var(--fonte-titulo);
 }
 input, select, button{
     background-color: var(--nogueira);
@@ -32,7 +45,8 @@ input::placeholder{
 }
 
 .field{
-    margin-bottom: 10px
+    margin-bottom: 10px;
+    width: fit-content;
 }
 .oculto{
     display: none;
@@ -41,7 +55,11 @@ body.tema-escuro{
     background-color: var(--nogueira);
     color: var(--aveia);
 }
-
+/*pra poder fazer com que os botoes mudem de cor tmb preciso usar um :is*/
+:is(.tema-escuro) input, select, button{
+    background-color: var(--aveia);
+    color: var(--nogueira);
+}
 .cabecalho-geral{
     display: flex;
     align-items: flex-start;
@@ -112,4 +130,19 @@ body.tema-escuro{
 
 .feedback.sucesso{
     color: var(--musgo-escuro);
+}
+button:hover{
+    transform: scale(1.2);
+    cursor: pointer;
+    transition: .2s;
+}
+.form-fields{
+    display: grid;
+    grid-template-columns: .5fr repeat(1, 1px);
+/* rule-color: repeat(2, green), repeat(2, yellow); */
+}
+footer{
+    text-align: center;
+    margin: 10px 0 10px 0;
+    text-transform: uppercase;
 }
