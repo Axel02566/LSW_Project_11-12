@@ -1,0 +1,43 @@
+:root{
+    --aveia: #f0e6d3;
+    --aveia-escura: #e3d2b4;
+    --papel: #fbf6ec;
+    --campo: #f6edda;
+    --borda: #d6c3a3;
+    --nogueira: #3f2c20;
+    --couro: #6b4a35;
+    --couro-claro: #8c5e3c;
+    --musgo: #6f7d4e;
+    --musgo-escuro: #596640;
+    --placeholder: #7f6a52;
+
+    --fonte-titulo: 'Fredoka', 'Trebuchet MS', sans-serif;
+    --fonte-texto: 'Nunito', 'Segoe UI', sans-serif;
+
+    --largura: 1100px;
+}
+body{
+    background-color: var(--aveia);
+    color: var(--nogueira);
+}
+input, select, button{
+    background-color: var(--nogueira);
+    color: var(--aveia);
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+}
+input::placeholder{
+    color: var(--placeholder)
+}
+
+.field{
+    margin-bottom: 10px
+}
+.oculto{
+    display: none;
+}
+body.tema-escuro{
+    background-color: var(--nogueira);
+    color: var(--aveia);
+}
