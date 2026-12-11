@@ -42,6 +42,25 @@ body.tema-escuro{
     color: var(--aveia);
 }
 
+.cabecalho-geral{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.busca-filtros{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.field label{
+    display: block;
+    margin-bottom: 6px;
+}
+
 .lista-cards{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -76,6 +95,15 @@ body.tema-escuro{
 .card--marcado{
     border-color: var(--musgo);
     background-color: var(--aveia-escura);
+}
+
+.tema-escuro .card{
+    background-color: #4a372b;
+    color: var(--aveia);
+}
+
+.tema-escuro .card p{
+    color: var(--aveia-escura);
 }
 
 .feedback.erro{

@@ -1,7 +1,7 @@
 function mostrarMensagem(texto, tipo) {
     const mensagem = document.querySelector("#feedback");
     mensagem.textContent = texto;
-    mensagem.className = `feedback ${tipo}`;
+    mensagem.className = tipo ? `feedback ${tipo}` : "feedback";
 }
 
 function criarBotao(texto, acao, classe) {
@@ -23,7 +23,10 @@ function criarCard(item) {
     titulo.textContent = item.nome;
 
     const detalhes = document.createElement("p");
-    detalhes.textContent = `${item.especie} · ${item.raca} · ${item.idade} · ${item.dataAdocao || "Ainda não adotado"}`;
+    const statusAdocao = item.adotado
+        ? `Adotado${item.dataAdocao ? ` em ${item.dataAdocao}` : ""}`
+        : "Disponível para adoção";
+    detalhes.textContent = `${item.especie} · ${item.raca} · ${item.idade} · ${statusAdocao}`;
 
     const acoes = document.createElement("div");
     acoes.className = "card-acoes";
@@ -47,3 +50,37 @@ function renderizar(dados) {
     dados.forEach((item) => lista.appendChild(criarCard(item)));
     aplicarFiltros();
 }
+
+document.querySelector("#lista").addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const botao = event.target.closest("button");
+    const card = botao?.closest(".card");
+    if (!botao || !card) return;
+
+    const id = Number(card.dataset.id);
+    if (!Number.isFinite(id)) return;
+
+    if (botao.dataset.acao === "remover") {
+        itens = itens.filter((item) => item.id !== id);
+    } else if (botao.dataset.acao === "alternar") {
+        const item = itens.find((pet) => pet.id === id);
+        if (!item) return;
+
+        item.adotado = !item.adotado;
+        if (item.adotado) {
+            const hoje = new Date();
+            const ano = hoje.getFullYear();
+            const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+            const dia = String(hoje.getDate()).padStart(2, "0");
+            item.dataAdocao = `${ano}-${mes}-${dia}`;
+        } else {
+            item.dataAdocao = "";
+        }
+    } else {
+        return;
+    }
+
+    salvarItens(itens);
+    renderizar(itens);
+});
