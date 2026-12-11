@@ -1,11 +1,4 @@
-/*
-AVISO ESCRITO EM: naousado.txt
-O CÓDIGO FOI DEIXADO EM COMENTÁRIO DE PROPÓSITO
-SERÁ INTEGRADO POSTERIORMENTE
-*/
-
-
-/*function aplicarFiltros() {
+function aplicarFiltros() {
     const busca = document.querySelector("#busca");
     const filtro = document.querySelector("#filtro");
     const termo = busca?.value.trim().toLocaleLowerCase("pt-BR") ?? "";
@@ -30,4 +23,3 @@ SERÁ INTEGRADO POSTERIORMENTE
 
 itens = [...ITENS_INICIAIS];
 renderizar(itens);
-*/
